@@ -48,6 +48,5 @@ export const nav = [
   { href: '#resplandor', label: 'Resplandor' },
   { href: '#limoncello', label: 'Limoncello' },
   { href: '#como-se-hace', label: 'Cómo se hace' },
-  { href: '#manifiesto', label: 'Manifiesto' },
   { href: '#pedidos', label: 'Pedidos' },
 ] as const;

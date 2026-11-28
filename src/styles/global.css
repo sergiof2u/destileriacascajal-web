@@ -577,37 +577,6 @@ p {
   }
 }
 
-/* Manifiesto */
-.manifiesto {
-  background: var(--tinta);
-  color: var(--crema);
-  text-align: center;
-}
-
-.manifiesto .sobretitulo {
-  color: var(--verde);
-}
-
-.manifiesto-texto {
-  max-width: 640px;
-  margin: 0 auto;
-  font-size: clamp(1.25rem, 3vw, 1.6rem);
-  line-height: 1.5;
-  font-weight: 300;
-}
-
-.manifiesto-texto p {
-  margin-bottom: 1.4em;
-}
-
-.manifiesto-pregunta {
-  font-family: var(--titulo);
-  font-size: clamp(2.4rem, 7vw, 4rem);
-  letter-spacing: 0.06em;
-  color: var(--limon);
-  margin: 0.4em 0 0.2em;
-}
-
 /* Cómo tomarlo */
 .tomarlo {
   display: grid;
