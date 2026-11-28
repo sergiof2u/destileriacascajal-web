@@ -37,15 +37,7 @@ const pedido = whatsappUrl('Hola, quiero hacer un pedido.');
   <!-- Resplandor -->
   <section class="seccion seccion-crema" id="resplandor">
     <div class="container">
-      <div class="dos-columnas">
-        <div class="producto-arte fondo-hojas">
-          <div class="arco">
-            <p class="sobretitulo">{resplandor.denominacion}</p>
-            <p class="nombre">{site.marca}</p>
-            <hr class="puntos" />
-            <img src="/marca/cabeza.webp" width="200" alt="" />
-          </div>        </div>
-        <div>
+      <div class="producto-texto">
           <p class="sobretitulo">{resplandor.denominacion}</p>
           <h2 class="titulo-seccion">{site.marca}</h2>
           <p class="lema lema-izq">{site.lema}</p>
@@ -66,7 +58,6 @@ const pedido = whatsappUrl('Hola, quiero hacer un pedido.');
             <li><span>Presentaciones</span><span>{resplandor.medidas.join(' y ')}</span></li>
             <li><span>Origen</span><span>{site.lugar}</span></li>
           </ul>
-        </div>
       </div>
 
       <div class="perfil">

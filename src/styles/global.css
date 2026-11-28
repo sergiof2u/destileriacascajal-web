@@ -276,8 +276,7 @@ p {
 
 /* El nombre mide ~5,3 veces su tamaño de letra: se calcula sobre el ancho
    del arco (cqi) para que nunca se salga de la etiqueta. */
-.portada .arco,
-.producto-arte .arco {
+.portada .arco {
   container-type: inline-size;
 }
 
@@ -403,27 +402,9 @@ p {
 }
 
 /* Tarjeta del producto: arco sobre fondo de color */
-.producto-arte {
-  padding: 48px 32px;
-  border: 2px solid var(--tinta);
-  border-radius: 6px;
-}
-
-.producto-arte .arco {
-  max-width: 340px;
+.producto-texto {
+  max-width: 760px;
   margin: 0 auto;
-  padding: 48px 28px 32px;
-}
-
-.producto-arte .arco img {
-  margin: 18px auto 0;
-}
-
-.producto-arte .nombre {
-  font-family: var(--titulo);
-  font-size: min(3.3rem, 17cqi);
-  letter-spacing: 0.12em;
-  margin: 6px 0 12px;
 }
 
 /* Fotos recortadas con la forma del arco */
