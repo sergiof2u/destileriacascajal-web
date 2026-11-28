@@ -23,8 +23,9 @@ La destilería es un proyecto aparte de SUMA: contabilidad, marca y comunicació
 - **Nada de cerveza**: ni comparaciones ni maridajes con cerveza.
 - **Nada medicinal** ni alegaciones de salud.
 - **Limoncello: 25 % vol**, en 375 ml.
-- **El equipo** se describe como es: caldera de acero inoxidable de 160 L a gas, columna de cerca de metro y medio con
-  vidrio, dos platos de burbuja de cobre y deflegmador. Nunca «alambique de cobre».
+- **El equipo** se describe como es: caldera de acero inoxidable a gas, columna de cerca de metro y medio con
+  vidrio, dos platos de burbuja y deflegmador, y cobre en el interior de la columna. Nunca «alambique de cobre».
+  La capacidad de la caldera no se publica (decisión de Sergio, 2026-11-27).
 
 Los hechos que se repiten viven en `src/site.ts`. Si cambian, se cambian ahí.
 
@@ -37,10 +38,10 @@ Los hechos que se repiten viven en `src/site.ts`. Si cambian, se cambian ahí.
 ## Reglas de redacción
 
 - **Tuteo** al dirigirse al lector: tienes, quieres, escríbenos. Nunca voseo.
-- **Nada de superlativos** ni promesas infladas. El tono es el del manifiesto: calma, ritual, sin prisa.
+- **Nada de superlativos** ni promesas infladas. El tono es sobrio y sencillo: calma, sin prisa.
 - **No prometer lo que no está confirmado** con Sergio (visitas, catas, envíos, precios).
-- El manifiesto se publica en la versión que Sergio revisó el 2026-10-28 con el manual de estilo (la misma del
-  vault, en `07 DESTILERÍA CASCAJAL/manifiesto resplandor.md`), sin la palabra *medicina*. No se cambia sin su visto bueno.
+- **El manifiesto no va en la web**: Sergio lo retiró el 2026-11-27. El texto sigue en el vault, en
+  `07 DESTILERÍA CASCAJAL/manifiesto resplandor.md`. No se vuelve a publicar sin su visto bueno.
 
 ## Identidad visual
 
