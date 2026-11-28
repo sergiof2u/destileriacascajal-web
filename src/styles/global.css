@@ -257,6 +257,8 @@ p {
 /* Portada */
 .portada {
   padding: 56px 0 0;
+  /* Línea de piso: cierra el arco y separa la portada de la sección crema que sigue */
+  border-bottom: 2px solid var(--tinta);
 }
 
 .portada .arco {
