@@ -141,6 +141,12 @@ const pedido = whatsappUrl('Hola, quiero hacer un pedido.');
         </li>
       </ol>
 
+      <div class="equipo-con-video">
+        <figure class="foto-arco video-arco">
+          <video autoplay muted loop playsinline preload="metadata" poster="/fotos/columna-portada.webp" width="540" height="960" aria-label="La columna de destilación funcionando: los vidrios de los platos con el líquido burbujeando y la columna de acero contra el cielo">
+            <source src="/videos/columna.mp4" type="video/mp4" />
+          </video>
+        </figure>
       <div class="equipo">
         <h3>El equipo</h3>
         <p>
@@ -153,6 +159,7 @@ const pedido = whatsappUrl('Hola, quiero hacer un pedido.');
           Cada destilación dura unas doce horas, y los cortes se hacen a mano, oliendo, probando y midiendo.
           Solo el corazón se convierte en Resplandor.
         </p>
+      </div>
       </div>
     </div>
   </section>
@@ -215,4 +222,10 @@ const pedido = whatsappUrl('Hola, quiero hacer un pedido.');
       </div>
     </div>
   </section>
+  <script is:inline>
+    // Quien pidió menos movimiento ve la portada quieta en lugar del video en bucle
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.querySelectorAll('.video-arco video').forEach(function (v) { v.removeAttribute('autoplay'); v.pause(); v.controls = true; });
+    }
+  </script>
 </Base>

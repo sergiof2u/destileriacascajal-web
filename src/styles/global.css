@@ -544,6 +544,39 @@ p {
   margin-bottom: 16px;
 }
 
+/* El equipo con el video de la columna */
+.equipo-con-video {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: 48px;
+  align-items: center;
+  max-width: 1000px;
+  margin: 64px auto 0;
+}
+
+.equipo-con-video .equipo {
+  margin: 0;
+  max-width: none;
+}
+
+.video-arco video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+}
+
+@media (max-width: 860px) {
+  .equipo-con-video {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .video-arco {
+    max-width: 360px;
+  }
+}
+
 /* Manifiesto */
 .manifiesto {
   background: var(--tinta);
