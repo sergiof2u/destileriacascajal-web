@@ -547,7 +547,7 @@ p {
 /* El equipo con el video de la columna */
 .equipo-con-video {
   display: grid;
-  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
   gap: 48px;
   align-items: center;
   max-width: 1000px;
@@ -563,7 +563,7 @@ p {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 3 / 4;
+  aspect-ratio: 9 / 16; /* el cuadro completo: arriba está el deflegmador */
   object-fit: cover;
 }
 
@@ -573,7 +573,7 @@ p {
     gap: 40px;
   }
   .video-arco {
-    max-width: 360px;
+    max-width: 300px;
   }
 }
 
