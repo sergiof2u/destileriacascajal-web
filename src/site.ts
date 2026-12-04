@@ -49,5 +49,4 @@ export const nav = [
   { href: '#limoncello', label: 'Limoncello' },
   { href: '#como-se-hace', label: 'Cómo se hace' },
   { href: '#pedidos', label: 'Pedidos' },
-  { href: '/calculadoras/', label: 'Calculadoras' },
 ] as const;
