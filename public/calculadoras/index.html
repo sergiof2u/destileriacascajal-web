@@ -36,14 +36,16 @@ h3{font-size:26px}
 .lead{max-width:64ch;margin:0}
 .saltos{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
 .saltos a{background:#1a1e18;color:#edebd6;text-decoration:none;padding:10px 16px;border-radius:999px;font-weight:600}
+.saltos a.volver{background:transparent;color:#1a1e18;border:1.5px solid #1a1e18}
 .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(20px,3vw,40px);align-items:start;margin-top:22px}
 .panel{background:var(--panel);border:1px solid var(--linea);border-radius:14px;padding:20px}
 label{display:block;font-weight:600;font-size:15px;margin:12px 0 4px}
 .campos{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:0 14px}
 input[type=number],select{width:100%;font:inherit;font-size:16px;padding:10px 12px;min-height:44px;border:1.5px solid var(--linea);border-radius:10px;background:var(--bg);color:var(--ink)}
 input:focus-visible,select:focus-visible,button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--limon);outline-offset:2px}
-.seg{display:grid;grid-template-columns:1fr 1fr;border:1.5px solid var(--ink);border-radius:999px;overflow:hidden;margin-top:4px}
-.seg button{font:inherit;font-weight:600;min-height:44px;border:0;background:transparent;color:var(--ink);cursor:pointer;padding:6px 10px}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1.5px solid var(--ink);border-radius:14px;overflow:hidden;margin-top:4px}
+.seg button{font:inherit;font-size:15px;line-height:1.2;font-weight:600;min-height:52px;border:0;background:transparent;color:var(--ink);cursor:pointer;padding:6px 8px}
+.seg button+button{border-inline-start:1.5px solid var(--ink)}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 table.entr{width:100%;border-collapse:collapse;margin-top:8px}
 table.entr th{font-weight:600;font-size:14px;text-align:start;padding:4px 6px 4px 0;color:var(--soft)}
@@ -99,6 +101,7 @@ footer a{color:#edebd6}
     <nav class="saltos" aria-label="Calculadoras">
       <a href="#precio">Precio con impuestos</a>
       <a href="#reducir">Reducir el grado</a>
+      <a class="volver" href="https://destileriacascajal.com/">Volver a la web</a>
     </nav>
   </div>
 </header>
@@ -113,7 +116,8 @@ footer a{color:#edebd6}
         <label id="modo-lbl">Parto de</label>
         <div class="seg" role="group" aria-labelledby="modo-lbl">
           <button type="button" id="m-pub" aria-pressed="true">Precio al público</button>
-          <button type="button" id="m-neto" aria-pressed="false">Lo que quiero recibir</button>
+          <button type="button" id="m-neto" aria-pressed="false">Quiero recibir</button>
+          <button type="button" id="m-gan" aria-pressed="false">Quiero ganar</button>
         </div>
         <div class="campos">
           <div><label for="grados">Graduación (% vol)</label><input type="number" id="grados" min="1" max="96" step="0.5" value="35"></div>
@@ -235,7 +239,7 @@ footer a{color:#edebd6}
       if (!d) return;
       CAMPOS.forEach((c) => { if (d[c] != null && d[c] !== '') $(c).value = d[c]; });
       if (typeof d.der === 'boolean') $('der').checked = d.der;
-      if (d.modo === 'neto' || d.modo === 'pub') modo = d.modo;
+      if (['pub', 'neto', 'gan'].includes(d.modo)) modo = d.modo;
     } catch (e) {}
   }
 
@@ -243,24 +247,49 @@ footer a{color:#edebd6}
     return `<div${cls ? ` class="${cls}"` : ''}><dt>${lbl}</dt><dd>${val}</dd></div>`;
   }
 
-  function precio() {
+  // Cuenta de una botella en el modo m, a partir de lo que dice su casilla:
+  // pub = precio al público, neto = lo que recibe la destilería sin impuestos,
+  // gan = lo que quiere ganar por botella después de derechos y costo.
+  function cuenta(s, m) {
     const g = num('grados'), t = num('tarifa'), av = num('av') / 100, iva = num('iva') / 100;
-    const der = $('der').checked;
-    $('th-precio').textContent = modo === 'pub' ? 'Precio al público' : 'Lo que quiero recibir';
-    $('m-pub').setAttribute('aria-pressed', String(modo === 'pub'));
-    $('m-neto').setAttribute('aria-pressed', String(modo === 'neto'));
+    const der = $('der').checked ? 0.02 : 0;
+    const p = num('p' + s), c = num('c' + s);
+    const esp = g * t * s / 750;
+    let base, final;
+    if (m === 'pub') { final = p; base = (final - esp) / (1 + av + iva); }
+    else {
+      base = m === 'neto' ? p : (p + c) / (1 - der);
+      final = base * (1 + av + iva) + esp;
+    }
+    const vav = base * av, viva = base * iva;
+    const dr = base * der;
+    return { g, av, iva, c, esp, base, final, vav, viva, imp: esp + vav + viva, dr, der: der > 0, queda: base - dr - c };
+  }
+
+  const ETIQ = { pub: 'Precio al público', neto: 'Lo que quiero recibir', gan: 'Lo que quiero ganar' };
+
+  // Al cambiar de modo, las casillas pasan a decir lo equivalente en el modo
+  // nuevo, para que la cuenta no cambie.
+  function cambiarModo(nuevo) {
+    if (nuevo === modo) return;
+    TAM.forEach((s) => {
+      const k = cuenta(s, modo);
+      const v = nuevo === 'pub' ? k.final : nuevo === 'neto' ? k.base : k.queda;
+      $('p' + s).value = Math.max(0, Math.round(v / 100) * 100);
+    });
+    modo = nuevo;
+    todo();
+  }
+
+  function precio() {
+    $('th-precio').textContent = ETIQ[modo];
+    ['pub', 'neto', 'gan'].forEach((m) => $('m-' + m).setAttribute('aria-pressed', String(modo === m)));
     $('res-precio').innerHTML = TAM.map((s) => {
-      const p = num('p' + s), c = num('c' + s);
-      const esp = g * t * s / 750;
-      let base, final;
-      if (modo === 'neto') { base = p; final = base * (1 + av + iva) + esp; }
-      else { final = p; base = (final - esp) / (1 + av + iva); }
-      const vav = base * av, viva = base * iva, imp = esp + vav + viva;
-      const dr = der ? base * 0.02 : 0;
-      const queda = base - dr - c;
+      const { g, av, iva, c, esp, base, final, vav, viva, imp, dr, der, queda } = cuenta(s, modo);
       const pct = final > 0 ? Math.round(imp / final * 100) : 0;
       const grande = modo === 'pub' ? base : final;
-      const lblGrande = modo === 'pub' ? 'recibe la destilería, sin impuestos' : 'precio al público';
+      const lblGrande = modo === 'pub' ? 'recibe la destilería, sin impuestos'
+        : modo === 'gan' ? `precio al público para ganar ${pesos(queda)}` : 'precio al público';
       const aviso = base < 0 ? '<p class="aviso">Ese precio no alcanza ni para el impuesto específico.</p>'
         : queda < 0 ? '<p class="aviso">A ese precio la botella da pérdida.</p>' : '';
       return `<article class="arco">
@@ -268,7 +297,7 @@ footer a{color:#edebd6}
         <p class="big">${pesos(grande)}</p>
         <p class="big-lbl">${lblGrande}</p>
         <dl>
-          ${fila(modo === 'pub' ? 'Precio al público' : 'Recibes', pesos(modo === 'pub' ? final : base))}
+          ${fila(modo === 'pub' ? 'Precio al público' : 'Recibes, sin impuestos', pesos(modo === 'pub' ? final : base))}
           ${fila('Específico', pesos(esp))}
           ${fila('Ad valorem ' + dec(av * 100, 0) + ' %', pesos(vav))}
           ${fila('IVA ' + dec(iva * 100, 0) + ' %', pesos(viva))}
@@ -307,8 +336,7 @@ footer a{color:#edebd6}
 
   cargar();
   document.querySelectorAll('input, select').forEach((el) => el.addEventListener('input', todo));
-  $('m-pub').addEventListener('click', () => { modo = 'pub'; todo(); });
-  $('m-neto').addEventListener('click', () => { modo = 'neto'; todo(); });
+  ['pub', 'neto', 'gan'].forEach((m) => $('m-' + m).addEventListener('click', () => cambiarModo(m)));
   todo();
 
   // Verificación de edad, solo en la web de la destilería. Usa la misma clave
