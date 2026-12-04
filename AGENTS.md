@@ -33,6 +33,10 @@ Los hechos que se repiten viven en `src/site.ts`. Si cambian, se cambian ahí.
 
 - **No hay venta en línea** mientras la destilería no tenga registro sanitario. Los pedidos entran por WhatsApp.
 - **Sin precios** en la página por ahora.
+- **Calculadoras** (`public/calculadoras/index.html`, en `destileriacascajal.com/calculadoras/`): herramienta de
+  trabajo pedida por Sergio el 2026-12-04, con precio con impuestos y reducción de grado. Es HTML suelto, fuera de
+  Astro, sin enlace en el menú y con `noindex`; los precios que trae son de ejemplo. Es el mismo archivo que el
+  artefacto «Calculadoras de la destilería» en claude.ai: si se cambia uno, se cambia el otro.
 - **La verificación de edad** al entrar y **las leyendas obligatorias** del pie no se quitan.
 
 ## Reglas de redacción
