@@ -34,7 +34,7 @@ export const resplandor = {
 
 export const limoncello = {
   denominacion: 'Licor artesanal',
-  graduacion: '25 % vol',
+  graduacion: '27,5 % vol',
   medidas: ['375 ml'],
 } as const;
 
