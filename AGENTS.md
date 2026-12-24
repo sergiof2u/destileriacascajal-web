@@ -37,6 +37,8 @@ Los hechos que se repiten viven en `src/site.ts`. Si cambian, se cambian ahí.
   estuvieron publicadas el 2026-12-04 y Sergio las retiró ese mismo día: son datos internos de la destilería. Viven
   en el artefacto «Calculadoras de la destilería» de claude.ai y en
   `3.DESTILERÍA CASCAJAL/HERRAMIENTAS/calculadoras de la destilería.html` (OneDrive).
+- **Contador de visitas:** GoatCounter, sin cookies (desde el 2026-12-24). El nombre de la cuenta está en
+  `src/site.ts`; las visitas se ven en destileria.goatcounter.com.
 - **La verificación de edad** al entrar y **las leyendas obligatorias** del pie no se quitan.
 
 ## Reglas de redacción

@@ -18,6 +18,10 @@ export const site = {
 
   lugar: 'Subachoque, Cundinamarca',
   altura: '2.700 metros',
+
+  // Contador de visitas (GoatCounter, sin cookies): el nombre de la cuenta, lo
+  // que va antes de .goatcounter.com. Vacío = no se cuenta nada.
+  goatcounter: 'destileria' as string,
 } as const;
 
 export const whatsappUrl = (texto?: string) =>
