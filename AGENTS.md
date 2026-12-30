@@ -22,7 +22,8 @@ La destilería es un proyecto aparte de SUMA: contabilidad, marca y comunicació
 - **Materia prima: caña de azúcar de la provincia de Gualivá.** Sin hablar de panela, miel virgen ni melaza.
 - **Nada de cerveza**: ni comparaciones ni maridajes con cerveza.
 - **Nada medicinal** ni alegaciones de salud.
-- **Limoncello: 27,5 % vol** (desde el 2026-12-23), en 375 ml.
+- **Limoncello: 27,5 % vol** (desde el 2026-12-23), en 375 ml. Se hace con «limón variegado, de nuestro huerto»;
+  no se dice *orgánico* ni *limón tigre* (decisión de Sergio, 2026-12-30).
 - **El equipo** se describe como es: caldera de acero inoxidable a gas, columna de cerca de metro y medio con
   vidrio, dos platos de burbuja y deflegmador, y cobre en el interior de la columna. Nunca «alambique de cobre».
   La capacidad de la caldera no se publica (decisión de Sergio, 2026-11-27).
